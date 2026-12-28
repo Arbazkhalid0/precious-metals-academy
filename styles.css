@@ -1,0 +1,14 @@
+:root{--bg:#080B12;--bg2:#101522;--card:#161D2B;--p:#A855F7;--g:#E7B84B;--s:#C5CED9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef;font:16px/1.9 "Noto Nastaliq Urdu",system-ui,sans-serif}
+[dir=ltr] body{font-family:system-ui,sans-serif;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--bg2);border-bottom:2px solid var(--g)}
+a{color:var(--s);text-decoration:none}.logo{color:var(--g);font-weight:700;direction:ltr}
+nav{position:fixed;inset-block:64px 0;inset-inline-start:0;width:200px;background:var(--bg2);padding:10px;overflow:auto}
+nav a{display:block;padding:6px 10px;border-radius:8px}nav a.on{background:var(--p);color:#fff}
+main{margin-inline-start:200px;padding:20px;max-width:1000px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{display:block;background:var(--card);border:1px solid #ffffff18;border-radius:14px;padding:16px;margin-bottom:12px}
+button,input,select,textarea{font:inherit;border-radius:8px;border:1px solid #ffffff30;background:var(--bg2);color:#fff;padding:6px 12px;width:100%;margin:4px 0}
+button{background:var(--p);cursor:pointer;width:auto}input[type=number]{direction:ltr}
+.out{color:var(--g);font-size:1.3rem}.ok{color:#4ade80}.no{color:#f87171}progress{width:100%;accent-color:var(--p)}
+@media(max-width:760px){nav{inset-block:auto 0;width:100%;display:flex;padding:4px;z-index:2}nav a{white-space:nowrap}main{margin:0;padding:14px 14px 90px}}
