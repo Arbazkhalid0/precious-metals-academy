@@ -1,70 +1,36 @@
-<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Precious Metals Trading Academy</title><style>
-:root{--bg:#080B12;--bg2:#101522;--card:#161D2B;--p:#A855F7;--g:#E7B84B;--s:#C5CED9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef;font:16px/1.9 "Noto Nastaliq Urdu",system-ui,sans-serif}
-[dir=ltr] body{font-family:system-ui,sans-serif;line-height:1.6}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--bg2);border-bottom:2px solid var(--g)}
-a{color:var(--s);text-decoration:none}.logo{color:var(--g);font-weight:700;direction:ltr}
-nav{position:fixed;inset-block:64px 0;inset-inline-start:0;width:200px;background:var(--bg2);padding:10px;overflow:auto}
-nav a{display:block;padding:6px 10px;border-radius:8px}nav a.on{background:var(--p);color:#fff}
-main{margin-inline-start:200px;padding:20px;max-width:1000px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.card{display:block;background:var(--card);border:1px solid #ffffff18;border-radius:14px;padding:16px;margin-bottom:12px}
-button,input,select,textarea{font:inherit;border-radius:8px;border:1px solid #ffffff30;background:var(--bg2);color:#fff;padding:6px 12px;width:100%;margin:4px 0}
-button{background:var(--p);cursor:pointer;width:auto}input[type=number]{direction:ltr}
-.out{color:var(--g);font-size:1.3rem}.ok{color:#4ade80}.no{color:#f87171}progress{width:100%;accent-color:var(--p)}
-@media(max-width:760px){nav{inset-block:auto 0;width:100%;display:flex;padding:4px;z-index:2}nav a{white-space:nowrap}main{margin:0;padding:14px 14px 90px}}
-</style></head>
-<body><header><a href="#home" class="logo">Precious Metals Academy</a><button id="lang"></button></header><nav id="nav"></nav><main id="view"></main><script>
-// نیا سبق: اسی شکل میں ایک نئی لائن شامل کریں۔ [اردو، English]
-const L=(id,level,title,body,q,opts,a)=>({id,level,title,body,q,opts,a});
-const LESSONS=[
-L('trading','Beginner',['ٹریڈنگ کیا ہے؟','What is trading?'],['ٹریڈنگ قیمت کی تبدیلی سے فائدہ اٹھانے کے لیے خرید و فروخت ہے۔ قیمت آپ کے خلاف جائے تو نقصان ہوتا ہے۔','Trading is buying and selling to benefit from price changes. If price moves against you, you lose.'],['قیمت خلاف جائے تو؟','If price moves against you?'],[['نقصان','Loss'],['منافع','Profit']],0),
-L('symbols','Beginner',['XAU/USD اور XAG/USD','XAU/USD and XAG/USD'],['XAU/USD ایک اونس سونے اور XAG/USD ایک اونس چاندی کی ڈالر میں قیمت ہے۔','XAU/USD is the dollar price of one ounce of gold; XAG/USD of one ounce of silver.'],['XAG کیا ہے؟','What is XAG?'],[['سونا','Gold'],['چاندی','Silver']],1),
-L('spread','Beginner',['Bid، Ask اور Spread','Bid, Ask and Spread'],['آپ Ask پر خریدتے اور Bid پر بیچتے ہیں۔ دونوں کا فرق Spread ہے، جو ایک لاگت ہے۔ مثال: 2000.00 / 2000.30 میں Spread 0.30 ہے۔','You buy at the ask and sell at the bid. The gap is the spread, a cost. Example: 2000.00 / 2000.30 has a 0.30 spread.'],['خریداری کس قیمت پر؟','You buy at the?'],[['Bid','Bid'],['Ask','Ask']],1),
-L('leverage','Foundation',['Leverage اور Margin','Leverage and margin'],['Leverage کم رقم سے بڑی پوزیشن دیتا ہے۔ Margin وہ رقم ہے جو روکی جاتی ہے۔ Leverage نفع اور نقصان دونوں بڑھاتا ہے۔','Leverage lets a small deposit control a large position. Margin is the money held. Leverage magnifies gains and losses.'],['Leverage کیا بڑھاتا ہے؟','Leverage magnifies?'],[['صرف منافع','Only profit'],['نفع و نقصان دونوں','Both']],1),
-L('sr','Intermediate',['Support اور Resistance','Support and resistance'],['Support وہ علاقہ ہے جہاں خریداری کا دباؤ آ سکتا ہے، Resistance جہاں فروخت کا۔ یہ علاقے ٹوٹ بھی سکتے ہیں۔','Support is an area where buying pressure may appear; resistance where selling may. Either can break.'],['فروخت کا دباؤ کہاں؟','Where is selling pressure?'],[['Support','Support'],['Resistance','Resistance']],1),
-L('risk','Foundation',['Risk Management','Risk management'],['ہر ٹریڈ پر سرمائے کا چھوٹا حصہ (مثلاً 1٪) خطرے میں رکھیں، Stop Loss لگائیں اور روزانہ نقصان کی حد طے کریں۔ Gap یا Slippage میں نقصان Stop سے زیادہ ہو سکتا ہے۔','Risk a small share (e.g. 1%) per trade, use a stop loss and set a daily limit. Gaps or slippage can make the loss larger than the stop.'],['1000$ کا 1٪؟','1% of $1000?'],[['10$','$10'],['100$','$100']],0)];
-const TERMS=[['Bid',['فروخت کے لیے دستیاب قیمت','Price you can sell at']],['Ask',['خرید کی قیمت','Price you can buy at']],['Spread',['Ask اور Bid کا فرق','Ask minus bid']],['Lot',['ٹریڈ کی مقدار','Trade size']],['Stop Loss',['نقصان محدود کرنے کا آرڈر','Order to limit loss']],['Equity',['بیلنس جمع کھلا نفع/نقصان','Balance plus open P/L']],['Contango',['فیوچرز قیمت اسپاٹ سے زیادہ','Futures above spot']],['DXY',['امریکی ڈالر انڈیکس','US Dollar Index']]];
-</script><script>
-let lang='ur';const S={done:[],marks:[],notes:{},journal:[]};let canSave=true;
-try{Object.assign(S,JSON.parse(localStorage.getItem('pma')||'{}'));lang=localStorage.getItem('pmaLang')||'ur'}catch(e){canSave=false}
-const save=()=>{if(canSave)try{localStorage.setItem('pma',JSON.stringify(S));localStorage.setItem('pmaLang',lang)}catch(e){alert('Save failed')}};
-const T=(u,e)=>lang==='ur'?u:e,P=a=>a[lang==='ur'?0:1],$=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const PAGES=[['home','ہوم','Home'],['learn','اکیڈمی','Learn'],['tools','ٹولز','Tools'],['journal','جرنل','Journal'],['glossary','لغت','Glossary'],['settings','سیٹنگز','Settings']];
-const card=l=>`<a class="card" href="#lesson/${l.id}"><b>${P(l.title)}</b><br><small>${l.level} ${S.done.includes(l.id)?'✓':''} ${S.marks.includes(l.id)?'★':''}</small></a>`;
-const num=(id,label,v)=>`<label>${label}<input type="number" step="any" id="${id}" value="${v}"></label>`;
-const V={
-home(){const n=LESSONS.filter(l=>S.done.includes(l.id)).length,next=LESSONS.find(l=>!S.done.includes(l.id));
-return `<h1>${T('گولڈ اور سلور سیکھیں','Learn gold and silver')}</h1><p>${T('صرف تعلیم کے لیے۔ حقیقی ٹریڈنگ نہیں۔','Education only. No real trading.')}</p><div class="card">${n} / ${LESSONS.length}<progress value="${n}" max="${LESSONS.length}"></progress></div>${next?`<h2>${T('اگلا سبق','Next lesson')}</h2>${card(next)}`:''}`},
-learn(){return `<h1>${T('اکیڈمی','Academy')}</h1>`+['Beginner','Foundation','Intermediate'].map(v=>`<h2>${v}</h2><div class="grid">${LESSONS.filter(l=>l.level===v).map(card).join('')}</div>`).join('')},
-lesson(id){const l=LESSONS.find(x=>x.id===id);if(!l)return V.learn();
-return `<h1>${P(l.title)}</h1><div class="card">${P(l.body)}</div><button data-mark="${id}">${S.marks.includes(id)?T('بک مارک ہٹائیں','Remove bookmark'):T('بک مارک کریں','Bookmark')}</button><div class="card"><b>${P(l.q)}</b><br>${l.opts.map((o,i)=>`<button data-ans="${i}" data-id="${id}">${P(o)}</button> `).join('')}<p id="res"></p></div><label>${T('میرے نوٹس (خود محفوظ ہوتے ہیں)','My notes (saved automatically)')}<textarea id="note" data-id="${id}">${esc(S.notes[id]||'')}</textarea></label>`},
-tools(){return `<h1>${T('کیلکولیٹرز','Calculators')}</h1><p>${T('1 لاٹ: سونا 100 اونس، چاندی 5000 اونس فرض کی گئی ہے۔ اپنے بروکر سے تصدیق کریں۔ Spread، کمیشن اور Swap شامل نہیں۔','Assumes 1 lot = 100 oz gold or 5000 oz silver. Check your broker. Excludes spread, commission, swap.')}</p>
-<div class="card" id="calc"><select id="metal"><option value="100">XAU/USD</option><option value="5000">XAG/USD</option></select><select id="dir"><option value="1">Buy</option><option value="-1">Sell</option></select>${num('bal','Balance $',1000)}${num('rp','Risk %',1)}${num('en','Entry',2000)}${num('sl','Stop loss',1990)}${num('tp','Take profit',2020)}${num('lot','Lots',0.01)}${num('lev','Leverage 1:',100)}<div class="out" id="out"></div></div>
-<div class="card" id="ratio"><b>Gold/Silver Ratio</b>${num('gp',T('سونے کی قیمت','Gold price'),'')}${num('sp',T('چاندی کی قیمت','Silver price'),'')}<div class="out" id="rout">—</div></div>`},
-journal(){const j=S.journal,w=j.filter(x=>x.pl>0).length;
-return `<h1>${T('پریکٹس جرنل','Practice journal')}</h1><div class="card">${T('ٹریڈز','Trades')}: ${j.length} | Win rate: ${j.length?(w/j.length*100).toFixed(1):0}% | P/L: $${j.reduce((a,x)=>a+x.pl,0).toFixed(2)}</div>
-<div class="card"><select id="jm"><option>XAU/USD</option><option>XAG/USD</option></select>${num('jp',T('نتیجہ ($، نقصان منفی)','Result ($, loss negative)'),'')}<input id="jn" placeholder="${T('حکمت عملی، غلطیاں، سبق','Strategy, mistakes, lessons')}"><button id="add">${T('محفوظ کریں','Save entry')}</button></div>
-${j.map((x,i)=>`<div class="card">${x.d} | ${x.m} | <span class="${x.pl<0?'no':'ok'}">${x.pl}</span><br>${esc(x.n)}<br><button data-del="${i}">${T('حذف','Delete')}</button></div>`).join('')}`},
-glossary(){return `<h1>${T('تلاش اور لغت','Search and glossary')}</h1><input id="q" placeholder="${T('اصطلاح یا سبق تلاش کریں','Search terms or lessons')}"><div id="list">${find('')}</div>`},
-settings(){return `<h1>${T('سیٹنگز','Settings')}</h1><div class="card">${T('ڈیٹا صرف اسی براؤزر میں محفوظ ہوتا ہے۔','Data is stored only in this browser.')}<br><button id="reset">${T('تمام ڈیٹا مٹائیں','Erase all data')}</button></div>`}};
-function find(q){q=q.toLowerCase();const has=a=>a.flat().join(' ').toLowerCase().includes(q);
-return TERMS.filter(has).map(t=>`<div class="card"><b dir="ltr">${t[0]}</b><br>${P(t[1])}</div>`).join('')+(q?LESSONS.filter(l=>has([l.title,l.body])).map(card).join(''):'')}
-function calc(){if(!$('#calc'))return;const v=i=>+$('#'+i).value,c=v('metal'),d=v('dir'),e=v('en'),risk=v('bal')*v('rp')/100,dist=(e-v('sl'))*d,rew=(v('tp')-e)*d;
-if(!(e>0&&dist>0&&rew>0&&v('lot')>0&&v('lev')>0&&risk>0)){$('#out').textContent=T('قیمتیں چیک کریں: Buy میں Stop نیچے اور Target اوپر، Sell میں الٹ۔','Check inputs: for Buy, stop below and target above entry; reverse for Sell.');return}
-$('#out').innerHTML=[['Max lots',(Math.floor(risk/(dist*c)*100)/100).toFixed(2)],['Loss at stop','$'+(dist*c*v('lot')).toFixed(2)],['Profit at target','$'+(rew*c*v('lot')).toFixed(2)],['Risk:Reward','1:'+(rew/dist).toFixed(2)],['Margin','$'+(e*c*v('lot')/v('lev')).toFixed(2)]].map(x=>`<div>${x[0]}: <bdi>${x[1]}</bdi></div>`).join('')}
-function render(){const [p,id]=location.hash.slice(1).split('/'),page=V[p]?p:'home';
-document.documentElement.lang=lang;document.documentElement.dir=T('rtl','ltr');$('#lang').textContent=T('English','اردو');
-$('#nav').innerHTML=PAGES.map(x=>`<a class="${x[0]===page?'on':''}" href="#${x[0]}">${T(x[1],x[2])}</a>`).join('');$('#view').innerHTML=V[page](id);calc()}
-document.addEventListener('click',e=>{const t=e.target,d=t.dataset;
-if(t.id==='lang'){lang=T('en','ur');save();render()}
-if(d.mark){S.marks=S.marks.includes(d.mark)?S.marks.filter(x=>x!==d.mark):[...S.marks,d.mark];save();render()}
-if(d.ans){const l=LESSONS.find(x=>x.id===d.id),ok=+d.ans===l.a;if(ok&&!S.done.includes(l.id)){S.done.push(l.id);save()}$('#res').className=ok?'ok':'no';$('#res').textContent=ok?T('درست! سبق مکمل۔','Correct! Lesson complete.'):T('دوبارہ کوشش کریں۔','Try again.')}
-if(t.id==='add'){const pl=$('#jp').value;if(pl===''){$('#jp').focus();return}S.journal.unshift({d:new Date().toLocaleDateString('en-CA'),m:$('#jm').value,pl:+pl,n:$('#jn').value});save();render()}
-if(d.del&&confirm(T('حذف کریں؟','Delete?'))){S.journal.splice(+d.del,1);save();render()}
-if(t.id==='reset'&&confirm(T('سب مٹا دیں؟','Erase everything?'))){Object.assign(S,{done:[],marks:[],notes:{},journal:[]});save();render()}});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')$('#list').innerHTML=find(t.value);if(t.id==='note'){S.notes[t.dataset.id]=t.value;save()}calc();
-if($('#ratio')){const g=+$('#gp').value,s=+$('#sp').value;$('#rout').textContent=g>0&&s>0?(g/s).toFixed(2):'—'}});
-addEventListener('hashchange',render);render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b12"><meta name="description" content="A bilingual educational academy for precious-metals market knowledge, analysis and risk-free practice.">
+  <title>Precious Metals Trading Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">PM</span><span><b>PRECIOUS METALS</b><small>TRADING ACADEMY</small></span></a>
+      <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+      <nav id="sideNav" class="side-nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom"><div class="offline-pill"><i></i><span data-i18n="localReady">Local learning data enabled</span></div><small>EDUCATION • PRACTICE • DISCIPLINE</small></div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>ACADEMY</span><b id="crumb">Home</b></div>
+        <div class="top-actions">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search lessons, terms, tools..." autocomplete="off"><kbd>/</kbd></label>
+          <button class="lang-btn" id="languageToggle">اردو</button>
+          <button class="avatar" id="profileShortcut" title="Profile">A</button>
+        </div>
+      </header>
+      <main id="appContent" class="content" tabindex="-1"></main>
+      <footer class="footer"><span>PRECIOUS METALS TRADING ACADEMY</span><span>Educational use only · No real-money trading</span></footer>
+    </div>
+  </div>
+  <nav class="mobile-bottom" id="mobileNav" aria-label="Mobile navigation"></nav>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./data.js"></script><script src="./app.js"></script>
+</body></html>
