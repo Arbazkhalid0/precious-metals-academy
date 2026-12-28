@@ -2,3 +2,16 @@
 @media(max-width:1100px){.grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:25px 22px}.topbar{padding:0 22px}}
 @media(max-width:760px){.sidebar{transform:translateX(-105%);transition:.25s;width:270px;box-shadow:20px 0 50px #0008}.sidebar.open{transform:none}[dir=rtl] .sidebar{transform:translateX(105%)}[dir=rtl] .sidebar.open{transform:none}.main-area{margin:0;width:100%}[dir=rtl] .main-area{margin:0}.topbar{height:60px;padding:0 14px}.mobile-menu{display:block}.breadcrumb span{display:none}.global-search{width:35px;padding:0 9px}.global-search input,.global-search kbd{display:none}.top-actions{gap:7px}.content{padding:20px 14px 85px}.hero{padding:22px;min-height:210px}.hero h1{font-size:22px}.hero-badge{position:static;display:inline-block;margin-top:8px}.grid.cols-4,.grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid.cols-2{grid-template-columns:1fr}.card{padding:14px;border-radius:15px}.stat-value{font-size:18px}.market-price{font-size:19px}.page-title{font-size:24px}.mobile-bottom{display:flex;position:fixed;bottom:0;left:0;right:0;height:64px;border-top:1px solid #26334a;z-index:25;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}.mobile-bottom a{display:grid;justify-items:center;gap:3px;color:#8795aa;text-decoration:none;font-size:8px;min-width:50px}.mobile-bottom a span:first-child{font-size:17px}.mobile-bottom a.active{color:var(--gold)}.footer{padding:12px 15px 75px;display:grid;font-size:7px}.form-grid{grid-template-columns:1fr}.search-results{right:70px;width:min(280px,calc(100vw - 90px))}}
 @media(min-width:761px){.mobile-menu{display:none}}
+
+/* Clear, readable lesson layout; preserves the academy's existing visual theme. */
+.rich-lesson { line-height: 1.85; }
+.rich-lesson .lesson-section { margin: 0 0 22px; }
+.rich-lesson .lesson-section h3 { margin: 0 0 9px; color: var(--gold, #e6bd68); }
+.rich-lesson .lesson-section p { margin: 0; color: var(--text, #e8edf5); }
+.rich-lesson ul { margin: 8px 0 0; padding-inline-start: 24px; }
+.rich-lesson li { margin: 7px 0; color: var(--text, #e8edf5); }
+.rich-lesson .callout { margin: 18px 0; line-height: 1.8; }
+@media (max-width: 640px) {
+  .rich-lesson { padding: 18px; }
+  .rich-lesson .lesson-section { margin-bottom: 18px; }
+}
