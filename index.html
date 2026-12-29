@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff"><meta name="description" content="A structured bilingual learning academy for precious metals markets.">
+  <meta name="theme-color" content="#075b46"><meta name="description" content="A bilingual educational academy for precious-metals market knowledge, analysis and risk-free practice.">
   <title>Precious Metals Trading Academy</title>
+  <meta name="color-scheme" content="light">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
@@ -11,18 +12,26 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#home"><span class="brand-mark"><span>PM</span></span><span class="brand-word"><b>PRECIOUS METALS</b><small>TRADING ACADEMY</small></span></a>
-      <div class="sidebar-rule"></div><nav id="sideNav" class="side-nav" aria-label="Main navigation"></nav>
-      <div class="sidebar-bottom"><div class="sidebar-status"><i></i><span data-i18n="localReady">Learning workspace ready</span></div><small>EDUCATION · PRACTICE · DISCIPLINE</small></div>
+      <a class="brand" href="#home"><span class="brand-mark">PM</span><span><b>PRECIOUS METALS</b><small>TRADING ACADEMY</small></span></a>
+      <div class="side-label" data-i18n="workspace">WORKSPACE</div>
+      <nav id="sideNav" class="side-nav" aria-label="Main navigation"></nav>
+      <div class="sidebar-bottom"><div class="offline-pill"><i></i><span data-i18n="localReady">Local learning data enabled</span></div><small>EDUCATION • PRACTICE • DISCIPLINE</small></div>
     </aside>
     <div class="main-area">
-      <header class="topbar"><div class="topbar-left"><button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open menu">☰</button><div class="breadcrumb"><span>ACADEMY</span><b id="crumb">Home</b></div></div>
-        <div class="top-actions"><label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search lessons, terms, tools..." autocomplete="off"><kbd>/</kbd></label><button class="lang-btn" id="languageToggle">اردو</button><button class="avatar" id="profileShortcut" title="Profile">A</button></div>
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>ACADEMY</span><b id="crumb">Home</b></div>
+        <div class="top-actions">
+          <label class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search lessons, terms, tools..." autocomplete="off"><kbd>/</kbd></label>
+          <button class="lang-btn" id="languageToggle">اردو</button>
+          <button class="avatar" id="profileShortcut" title="Profile">A</button>
+        </div>
       </header>
       <main id="appContent" class="content" tabindex="-1"></main>
-      <footer class="footer"><span>PRECIOUS METALS TRADING ACADEMY</span><span>Educational platform · No real-money trading</span></footer>
+      <footer class="footer"><span>PRECIOUS METALS TRADING ACADEMY</span><span>Educational use only · No real-money trading</span></footer>
     </div>
   </div>
-  <nav class="mobile-bottom" id="mobileNav" aria-label="Mobile navigation"></nav><div class="toast" id="toast" role="status"></div>
+  <nav class="mobile-bottom" id="mobileNav" aria-label="Mobile navigation"></nav>
+  <div class="toast" id="toast" role="status"></div>
   <script src="./data.js"></script><script src="./lessons.js"></script><script src="./app.js"></script>
 </body></html>
