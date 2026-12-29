@@ -11,17 +11,18 @@ try{return JSON.parse(localStorage.getItem('pma_'+k))??d}
 catch{return d}
 },
 set(k,v){
-localStorage.setItem('pma_'+k,JSON.stringify(v))
+try{localStorage.setItem('pma_'+k,JSON.stringify(v));return true}catch(e){return false}
 }
 };
 
 let state={
 lang:store.get('lang','en'),
-page:location.hash.slice(1)||'home',
+page:(location.hash.slice(1)||'home').split('?')[0],
 topic:null,
 searchTerm:'',
 quizIndex:0
 };
+if(!D||!D.sections||!D.topics){document.body.innerHTML='<main style="font:16px sans-serif;padding:32px"><h1>Academy data could not be loaded</h1><p>Check that data.js is in the repository root and loads before app.js.</p></main>';return;}
 
 const icons={
 home:'⌂',academy:'▤',markets:'◈',gold:'◆',
@@ -106,7 +107,7 @@ function home(){
 let completed=store.get('completed',[]);
 let journal=store.get('journal',[]);
 let bookmarks=store.get('bookmarks',[]);
-let profile=store.get('profile',{name:'Learner'});
+let profile=store.get('profile',{name:'Learner',goal:'Build strong foundations'});
 let pct=Math.min(100,Math.round(completed.length/Math.max(1,allTopics().length)*100));
 let firstName=(profile.name||'Learner').trim().split(/\s+/)[0]||'Learner';
 const goBtn=(id,label)=>`<button class="text-link" data-go="${id}">${label} <span>→</span></button>`;
@@ -213,6 +214,7 @@ ${Object.entries(D.topics).map(([cat,arr])=>`
 function categoryPage(cat){
 let arr=D.topics[cat]||[];
 let done=store.get('completed',[]);
+if(!arr.length)return `<button class="btn secondary small" data-go="academy">← ${t('Back to Academy','اکیڈمی واپس')}</button><div class="empty" style="margin-top:22px"><h2>${esc(cat)}</h2><p>${t('This track is being prepared. Explore the available course library for related topics.','یہ ٹریک تیار کیا جا رہا ہے۔ متعلقہ موضوعات کے لیے کورس لائبریری دیکھیں۔')}</p><button class="btn" data-go="academy">${t('Open course library','کورس لائبریری کھولیں')}</button></div>`;
 let book=store.get('bookmarks',[]);
 
 return `
@@ -610,7 +612,7 @@ return `
 }
 
 function profile(){
-let p=store.get('profile',{name:'Learner'});
+let p=store.get('profile',{name:'Learner',goal:'Build strong foundations'});
 
 return `
 <div class="eyebrow">PERSONAL SPACE</div>
@@ -627,10 +629,10 @@ return `
 <div class="field">
 <label>${t('Learning goal','تعلیمی مقصد')}</label>
 <select class="select" id="profileGoal">
-<option>Build strong foundations</option>
-<option>Improve chart analysis</option>
-<option>Study Gold and Silver fundamentals</option>
-<option>Research advanced methods</option>
+<option ${p.goal==='Build strong foundations'?'selected':''}>Build strong foundations</option>
+<option ${p.goal==='Improve chart analysis'?'selected':''}>Improve chart analysis</option>
+<option ${p.goal==='Study Gold and Silver fundamentals'?'selected':''}>Study Gold and Silver fundamentals</option>
+<option ${p.goal==='Research advanced methods'?'selected':''}>Research advanced methods</option>
 </select>
 </div>
 <button class="btn" id="saveProfile">${t('Save profile','پروفائل محفوظ کریں')}</button>
@@ -742,10 +744,26 @@ $('#appContent').focus({preventScroll:true});
 
 function go(id){
 state.topic=null;
-state.page=id;
+state.page=D.sections.some(x=>x.id===id)?id:'home';
 location.hash=id;
 render();
 $('#sidebar').classList.remove('open');
+}
+
+function openLevel(level){
+const groups={
+'Beginner':['Beginner'],
+'Foundation':['Foundation'],
+'Intermediate':['Technical Analysis','Gold Mastery','Silver Mastery','Market Infrastructure'],
+'Advanced':['Fundamental Analysis','Indicators','Price Action','SMC','ICT','Wyckoff','Order Flow','Intermarket','Sessions','Strategies','Risk Management','Psychology'],
+'Professional':['Backtesting','Advanced & Ultra Pro','Platforms & Research'],
+'Ultra Pro':['Advanced & Ultra Pro','Backtesting','Order Flow','Intermarket']
+};
+const cats=(groups[level]||[]).filter(cat=>D.topics[cat]);
+state.topic=null;state.page='academy';history.replaceState(null,'','#academy');
+header();nav();
+$('#appContent').innerHTML=`<button class="btn secondary small" data-go="academy">← ${t('Back to Academy','اکیڈمی واپس')}</button><div class="eyebrow" style="margin-top:20px">LEARNING LEVEL</div><h1 class="page-title">${esc(level)}</h1><p class="page-sub">${t('A guided collection of subject tracks for this learning stage.','اس تعلیمی مرحلے کے لیے منتخب موضوعاتی ٹریکس۔')}</p><div class="grid cols-3 level-track-grid" style="margin-top:20px">${cats.map(cat=>`<div class="card course-card"><div class="course-top"><span class="tag gold">${D.topics[cat].length} ${t('lessons','اسباق')}</span><span class="muted tiny">TRACK</span></div><h3>${esc(cat)}</h3><p>${t('Structured lessons, examples and practice tasks.','منظم اسباق، مثالیں اور مشقیں۔')}</p><button class="btn secondary small" data-cat="${esc(cat)}">${t('Open track →','ٹریک کھولیں ←')}</button></div>`).join('')}</div>`;
+$('#crumb').textContent=level;
 }
 
 function openCategory(cat){
@@ -810,16 +828,7 @@ return;
 }
 
 b=e.target.closest('[data-level]');
-if(b){
-openCategory(
-b.dataset.level==='Beginner'?'Beginner':
-b.dataset.level==='Foundation'?'Foundation':
-b.dataset.level==='Intermediate'?'Technical Analysis':
-b.dataset.level==='Advanced'?'SMC':
-'Advanced & Ultra Pro'
-);
-return;
-}
+if(b){openLevel(b.dataset.level);return;}
 
 b=e.target.closest('[data-delete-journal]');
 if(b){
@@ -873,6 +882,7 @@ openTopic(btn.dataset.searchCat,btn.dataset.searchTopic);
 });
 
 document.addEventListener('keydown',e=>{
+if(e.key==='Escape')$('#sidebar').classList.remove('open');
 if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){
 e.preventDefault();
 $('#globalSearch').focus();
@@ -1055,7 +1065,7 @@ render();
 el=$('#saveProfile');
 
 if(el)el.onclick=()=>{
-store.set('profile',{name:$('#profileName').value.trim()||'Learner'});
+store.set('profile',{name:$('#profileName').value.trim()||'Learner',goal:$('#profileGoal').value});
 notify('Profile saved');
 render();
 };
