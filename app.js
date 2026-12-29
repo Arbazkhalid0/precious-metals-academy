@@ -763,10 +763,16 @@ $('#crumb').textContent=cat;
 }
 
 function openTopic(cat,topic){
-state.topic={cat,topic};
-state.page='academy';
-history.replaceState(null,'','#academy');
-render();
+  if(!cat || !topic){
+    notify(state.lang==='ur'?'سبق کا عنوان نہیں ملا۔ دوبارہ کوشش کریں۔':'Lesson details were not found. Please try again.');
+    return;
+  }
+  state.topic={cat:String(cat),topic:String(topic)};
+  state.page='academy';
+  history.replaceState(null,'','#academy');
+  render();
+  // Keep the selected lesson visible after rendering.
+  $('#appContent')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function bind(){
@@ -1119,7 +1125,13 @@ bind();
 render();
 bindPage();
 
+// Re-bind page controls whenever a screen is replaced.
 const obs=new MutationObserver(()=>bindPage());
-obs.observe($('#appContent'),{childList:true});
+if($('#appContent')) obs.observe($('#appContent'),{childList:true});
+
+// Surface missing source files instead of silently showing an empty academy.
+if(!window.ACADEMY_DATA){
+  $('#appContent').innerHTML='<div class="card"><h2>Academy data could not be loaded</h2><p>Please refresh the page. If the problem continues, check that data.js is present in the repository root.</p></div>';
+}
 
 })();
