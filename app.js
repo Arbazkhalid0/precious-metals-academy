@@ -107,73 +107,64 @@ let completed=store.get('completed',[]);
 let journal=store.get('journal',[]);
 let bookmarks=store.get('bookmarks',[]);
 let profile=store.get('profile',{name:'Learner'});
-let pct=Math.round(completed.length/Math.max(1,allTopics().length)*100);
-
+let pct=Math.min(100,Math.round(completed.length/Math.max(1,allTopics().length)*100));
+let firstName=(profile.name||'Learner').trim().split(/\s+/)[0]||'Learner';
+const goBtn=(id,label)=>`<button class="text-link" data-go="${id}">${label} <span>→</span></button>`;
+const metalIcon={Gold:'▰',Silver:'⬡',Platinum:'⬡',Copper:'◆'};
+const paths=[
+ {name:'Beginner',sub:'Build strong foundations',count:Object.keys(D.topics).includes('Beginner')?D.topics.Beginner.length:10,cls:'beginner',symbol:'✦',cat:'Beginner'},
+ {name:'Intermediate',sub:'Read markets with confidence',count:Object.keys(D.topics).includes('Intermediate')?D.topics.Intermediate.length:12,cls:'intermediate',symbol:'↗',cat:'Intermediate'},
+ {name:'Advanced',sub:'Develop analytical skills',count:Object.keys(D.topics).includes('Advanced')?D.topics.Advanced.length:14,cls:'advanced',symbol:'♛',cat:'Advanced'},
+ {name:'Professional',sub:'Institutional-level knowledge',count:Object.keys(D.topics).includes('Professional')?D.topics.Professional.length:16,cls:'professional',symbol:'◇',cat:'Professional'}
+];
+const tools=[['Risk Calculator','◉','tools'],['Position Sizer','▦','tools'],['Pip Calculator','%','tools'],['Economic Calendar','▦','library']];
 return `
-<section class="hero">
-<div class="eyebrow">PRECIOUS METALS • LEARNING HUB</div>
-<h1>${t('Welcome back,','خوش آمدید،')} ${esc(profile.name||'Learner')}</h1>
-<p>${t('Build a disciplined understanding of Gold and Silver markets — from first principles to institutional research. Learn, test ideas and track your progress without risking real capital.','گولڈ اور سلور مارکیٹس کو بنیادی تصورات سے ادارہ جاتی تحقیق تک منظم انداز میں سمجھیں۔ سیکھیں، مشق کریں اور حقیقی سرمایہ خطرے میں ڈالے بغیر اپنی پیش رفت دیکھیں۔')}</p>
-<button class="btn gold" data-go="academy">${t('Explore the Academy →','اکیڈمی دیکھیں ←')}</button>
-<div class="hero-badge">✦ ${t('EDUCATION FIRST','تعلیم پہلے')}</div>
-</section>
+<div class="home-page">
+  <section class="welcome-banner">
+    <div class="welcome-copy">
+      <div class="welcome-kicker">PRECIOUS METALS • TRADING ACADEMY</div>
+      <h1>${t('Assalam o Alaikum','السلام علیکم')} <span class="wave">👋</span></h1>
+      <div class="welcome-time">${t('Welcome back,','خوش آمدید،')} ${esc(firstName)}</div>
+      <p>${t('Learn • Practice • Build professional market skills','سیکھیں • مشق کریں • پروفیشنل مہارتیں بنائیں')}</p>
+      <button class="btn gold" data-go="academy">${t('Explore Academy','اکیڈمی دیکھیں')} <span>→</span></button>
+    </div>
+    <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-chart"><i></i><i></i><i></i><i></i><i></i><i></i><b>↗</b></div><div class="art-moon">☾</div><div class="art-dome dome-main"></div><div class="art-dome dome-small"></div><div class="art-minaret"></div></div>
+  </section>
 
-<div class="grid cols-4">
-${cardStat('▤',t('Lessons completed','مکمل اسباق'),completed.length,t('Across all learning tracks','تمام کورسز میں'))}
-${cardStat('◎',t('Learning progress','تعلیمی پیش رفت'),pct+'%',t('Based on topic completion','موضوعات کی تکمیل کے مطابق'))}
-${cardStat('▣',t('Practice records','پریکٹس ریکارڈز'),journal.length,t('Saved journal entries','محفوظ جرنل اندراجات'))}
-${cardStat('☆',t('Bookmarks','محفوظ موضوعات'),bookmarks.length,t('Topics for later','بعد میں پڑھنے کے لیے'))}
-</div>
+  <section class="market-strip-section">
+    <div class="home-section-heading"><div><span class="section-icon">◈</span><h2>${t('Metal Watchlist','میٹل واچ لسٹ')}</h2></div><span class="demo-label">DEMO DATA · NOT LIVE</span></div>
+    <div class="metal-strip">
+      <button class="metal-ticker gold-metal" data-go="markets"><span class="metal-symbol gold-symbol">▰</span><span class="metal-info"><b>Gold</b><small>XAU/USD</small></span><span class="metal-quote"><b>$2,650.00</b><small class="up">▲ 0.45%</small></span></button>
+      <button class="metal-ticker silver-metal" data-go="markets"><span class="metal-symbol silver-symbol">⬡</span><span class="metal-info"><b>Silver</b><small>XAG/USD</small></span><span class="metal-quote"><b>$31.20</b><small class="up">▲ 0.32%</small></span></button>
+      <button class="metal-ticker platinum-metal" data-go="markets"><span class="metal-symbol platinum-symbol">⬡</span><span class="metal-info"><b>Platinum</b><small>XPT/USD</small></span><span class="metal-quote"><b>${t('Intro only','تعارف')}</b><small>${t('Learning','تعلیم')}</small></span></button>
+      <button class="metal-ticker copper-metal" data-go="markets"><span class="metal-symbol copper-symbol">◆</span><span class="metal-info"><b>Copper</b><small>HG</small></span><span class="metal-quote"><b>${t('Intro only','تعارف')}</b><small>${t('Learning','تعلیم')}</small></span></button>
+    </div>
+  </section>
 
-<div class="section-head">
-<div>
-<h2>${t('Market Overview','مارکیٹ کا جائزہ')}</h2>
-<p>${t('Illustrative snapshot only — connect a licensed data source for live quotes.','صرف تعلیمی مثال — لائیو قیمتوں کے لیے مستند ڈیٹا سورس درکار ہے۔')}</p>
-</div>
-<span class="tag neutral">DEMO DATA · NOT LIVE</span>
-</div>
+  <section class="learning-progress-panel">
+    <div class="progress-ring" style="--progress:${pct*3.6}deg"><div><strong>${pct}%</strong><small>${t('DONE','مکمل')}</small></div></div>
+    <div class="progress-copy"><span class="progress-eyebrow">${t('YOUR JOURNEY','آپ کا سفر')}</span><h2>${t('Your Learning Progress','آپ کی تعلیمی پیش رفت')}</h2><p>${completed.length} ${t('lessons completed','اسباق مکمل')} · ${allTopics().length} ${t('available lessons','دستیاب اسباق')}</p><div class="progress-line"><i style="width:${pct}%"></i></div></div>
+    <button class="btn gold progress-action" data-go="progress">${t('Continue Learning','سیکھنا جاری رکھیں')} <span>›</span></button>
+  </section>
 
-<div class="grid cols-4">
-${[['Gold','XAU/USD','$2,650.00','gold'],['Silver','XAG/USD','$31.20','silver'],['Platinum','XPT/USD','Intro only','neutral'],['Palladium','XPD/USD','Intro only','neutral']].map((m,i)=>`
-<div class="card market-card">
-<div class="metal-name">${m[0]}</div>
-<div class="symbol">${m[1]}</div>
-<div class="market-price">${m[2]}</div>
-<span class="tag ${i<2?'gold':'neutral'}">${i<2?t('Learning reference','تعلیمی حوالہ'):t('Overview course','تعارفی مواد')}</span>
-</div>`).join('')}
-</div>
+  <section class="quick-launch-grid">
+    <button class="launch-tile" data-go="academy"><span class="launch-icon academy-icon">▤</span><b>${t('Academy','اکیڈمی')}</b><small>${t('Courses & lessons','کورسز اور اسباق')}</small></button>
+    <button class="launch-tile" data-go="markets"><span class="launch-icon market-icon">↗</span><b>${t('Markets','مارکیٹس')}</b><small>${t('Metals overview','میٹلز کا جائزہ')}</small></button>
+    <button class="launch-tile" data-go="tools"><span class="launch-icon tools-icon">▦</span><b>${t('Tools','ٹولز')}</b><small>${t('Practice tools','مشق کے ٹولز')}</small></button>
+    <button class="launch-tile" data-go="progress"><span class="launch-icon trophy-icon">♛</span><b>${t('Progress','پیش رفت')}</b><small>${t('Your achievements','آپ کی کامیابیاں')}</small></button>
+  </section>
 
-<div class="section-head">
-<div>
-<h2>${t('Continue Learning','سیکھنا جاری رکھیں')}</h2>
-<p>${t('Pick up with a core learning track.','اپنا منتخب کورس جاری رکھیں۔')}</p>
-</div>
-<button class="btn secondary small" data-go="academy">${t('All courses','تمام کورسز')}</button>
-</div>
+  <section class="today-lesson-panel">
+    <div class="home-section-heading"><div><span class="section-icon cap-icon">◆</span><h2>${t("Today's Lesson",'آج کا سبق')}</h2></div>${goBtn('academy',t('View all','سب دیکھیں'))}</div>
+    <div class="today-lesson-content"><div class="lesson-art"><div class="lesson-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gold-stack"><b></b><b></b><b></b></div><span>GOLD</span></div><div class="today-lesson-copy"><span class="lesson-tag">${t('BEGINNER','ابتدائی')}</span><h3>${t('Introduction to Gold Trading','گولڈ ٹریڈنگ کا تعارف')}</h3><p>${t('Learn the basics of gold trading and understand what moves the market.','گولڈ ٹریڈنگ کی بنیادی باتیں اور مارکیٹ پر اثرانداز ہونے والے عوامل سمجھیں۔')}</p><button class="btn gold" data-topic="Trading Introduction" data-cat="Beginner">${t('Start Lesson','سبق شروع کریں')} <span>›</span></button></div></div>
+  </section>
 
-<div class="grid cols-3">
-${[['Beginner','Trading Introduction','Start with market language and core concepts.'],['Technical Analysis','Candlestick Charts','Learn to read price action and chart structure.'],['Risk Management','Position Sizing','Understand risk before thinking about returns.']].map(x=>`
-<div class="card course-card">
-<div class="course-top"><span class="tag gold">${x[0]}</span><span class="muted tiny">COURSE</span></div>
-<h3>${x[1]}</h3>
-<p>${x[2]}</p>
-<button class="btn secondary small" data-topic="${esc(x[1])}" data-cat="${esc(x[0])}">${t('Open lesson →','سبق کھولیں ←')}</button>
-</div>`).join('')}
-</div>
+  <section class="learning-path-section"><div class="home-section-heading"><div><span class="section-icon">▤</span><h2>${t('Learning Paths','تعلیمی راستے')}</h2></div>${goBtn('academy',t('See all','سب دیکھیں'))}</div><div class="learning-path-grid">${paths.map((p,i)=>`<button class="path-tile ${p.cls}" data-cat="${p.cat}"><span class="path-medal"><b>${p.symbol}</b></span><strong>${t(p.name,({'Beginner':'ابتدائی','Intermediate':'درمیانی','Advanced':'ایڈوانس','Professional':'پروفیشنل'})[p.name])}</strong><small>${p.count} ${t('lessons','اسباق')}</small><span class="path-progress"><i style="width:${Math.min(100,Math.round((completed.length/Math.max(1,p.count))*100))}%"></i></span></button>`).join('')}</div></section>
 
-<div class="section-head">
-<div>
-<h2>${t('Quick Access Tools','فوری ٹولز')}</h2>
-<p>${t('Practice calculations using your own assumptions.','اپنی فرضی ویلیوز سے حساب کی مشق کریں۔')}</p>
-</div>
-</div>
+  <section class="trading-tools-section"><div class="home-section-heading"><div><span class="section-icon">⚒</span><h2>${t('Trading Tools','ٹریڈنگ ٹولز')}</h2></div>${goBtn('tools',t('See all','سب دیکھیں'))}</div><div class="home-tools-grid">${tools.map(x=>`<button class="home-tool" data-go="${x[2]}"><span>${x[1]}</span><b>${t(x[0],({'Risk Calculator':'رسک کیلکولیٹر','Position Sizer':'پوزیشن سائز','Pip Calculator':'پِپ کیلکولیٹر','Economic Calendar':'اکنامک کیلنڈر'})[x[0]])}</b></button>`).join('')}</div></section>
 
-<div class="grid cols-4">
-${[['Position Size','tools'],['Risk / Reward','tools'],['Gold / Silver Ratio','tools'],['Economic Calendar','library']].map(x=>`
-<button class="card" style="text-align:left;color:var(--text)" data-go="${x[1]}">
-<b>${x[0]}</b>
-<p class="muted tiny">${t('Open tool centre →','ٹول سینٹر کھولیں ←')}</p>
-</button>`).join('')}
+  <section class="pro-banner"><div class="pro-trophy">♛</div><div><span>${t('LEVEL UP YOUR SKILLS','اپنی مہارت بڑھائیں')}</span><h2>${t('Become a Pro Trader','پروفیشنل ٹریڈر بنیں')}</h2><p>${t('Build knowledge, practice with discipline and track your progress.','علم حاصل کریں، نظم و ضبط سے مشق کریں اور اپنی پیش رفت دیکھیں۔')}</p></div><button class="btn gold" data-go="academy">${t('Explore More','مزید دیکھیں')} →</button><div class="pro-chart" aria-hidden="true">▁▂▃▂▄▅▆▇↗</div></section>
+  <div class="home-footnote">${t('Educational content only. Market figures shown above are illustrative demo values, not live quotes or investment advice.','صرف تعلیمی مواد۔ اوپر دی گئی مارکیٹ قیمتیں فرضی ڈیمو ویلیوز ہیں، لائیو قیمتیں یا سرمایہ کاری کی ہدایت نہیں۔')}</div>
 </div>`;
 }
 
